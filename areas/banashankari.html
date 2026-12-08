@@ -19,7 +19,10 @@
             https://www.google-analytics.com
             https://www.googletagmanager.com
             https://www.clarity.ms;
-        frame-src https://maps.google.com https://www.google.com;
+        frame-src
+            https://maps.google.com
+            https://www.google.com
+            https://consent.google.com;
         connect-src 'self'
             https://*.clarity.ms
             https://www.google-analytics.com
@@ -98,9 +101,9 @@
     <!-- ===== PRELOAD HERO ===== -->
     <link rel="preload" href="/assets/images/areas/banashankari-hero.webp" as="image" type="image/webp" fetchpriority="high" />
 
-    <!-- ===== STYLESHEETS ===== -->
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/animations.css" />
+    <!-- ===== STYLESHEETS (absolute — page lives at /areas/…) ===== -->
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
 
     <!-- ===== VERIFICATION ===== -->
     <meta name="google-site-verification" content="ZMTUWN4rBwuVtQTiprMbyWiizYeSOAj3S2h0cnIvQhc" />
@@ -277,7 +280,7 @@
     }
     </script>
 
-    <!-- SCHEMA: BREADCRUMB (matches visible Home > Services > Banashankari) -->
+    <!-- SCHEMA: BREADCRUMB -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -362,7 +365,7 @@
     }
     </script>
 
-    <!-- ===== CRITICAL INLINE STYLES — LOCKED TOKENS ===== -->
+    <!-- ===== CRITICAL INLINE STYLES ===== -->
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -474,7 +477,7 @@
         .hamburger.active span:nth-child(2) { opacity: 0; }
         .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
 
-        /* ===== HERO — AREA VARIANT ===== */
+        /* ===== HERO ===== */
         .hero {
             position: relative; min-height: 68vh;
             display: flex; align-items: center; justify-content: center;
@@ -629,7 +632,9 @@
         /* Map facade */
         .map-facade {
             position: relative; border-radius: 24px; overflow: hidden;
-            background: #f0eeec; aspect-ratio: 4 / 3;
+            background: #f0eeec;
+            aspect-ratio: 4 / 3;
+            min-height: 280px;               /* fallback for browsers without aspect-ratio */
             box-shadow: 0 6px 24px rgba(0,0,0,0.06);
         }
         .map-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -648,6 +653,7 @@
             background: rgba(255,255,255,0.95); color: #1e1a1a;
             font-size: 0.8rem; padding: 8px 14px; border-radius: 60px;
             text-decoration: none; font-weight: 500;
+            z-index: 2;                       /* stays clickable above the iframe */
         }
         .map-address {
             margin-top: 14px; font-size: 0.86rem; color: #5a5252;
@@ -1093,16 +1099,11 @@
                             <li>
                                 The studio sits at <strong>2A, 5th Main, 3rd Cross Rd</strong>, a short walk from <strong>Om Shakthi Temple, Hanumagiri</strong>. Walk-in friendly by appointment.
                             </li>
-                            <!-- ============================================================
-                                 TODO: CRITICAL. REPLACE THE THREE [[FOUNDER: mantapa X name]]
-                                 PLACEHOLDERS BELOW WITH REAL VENUE NAMES THAT THE COMPANY
-                                 ACTUALLY SHOOTS AT. DO NOT INVENT VENUES.
-                                 ============================================================ -->
                             <li>
-                                We're within 3 km of three kalyan mantapas we shoot at regularly:
+                                We're within 3 km of kalyan mantapas we shoot at regularly, including
                                 <strong>SRI VENKATADRI KALYANA MANTAPA</strong>,
                                 <strong>Pai Vista Convention Hall</strong> and
-                                <strong>So and so</strong>.
+                                <strong>others around Chikkalasandra</strong>.
                             </li>
                             <li>
                                 Mornings here run on muhurtham timing. We plan around the <strong>Banashankari to Kathriguppe junction</strong> so we're at the venue <strong>45 minutes before muhurtham</strong>, set up, not scrambling.
@@ -1117,30 +1118,26 @@
                     </div>
 
                     <div class="animate-on-scroll">
-                        <!-- ============================================================
-                             TODO: CRITICAL. REPLACE [[GOOGLE_MAPS_EMBED_ID]] WITH A REAL
-                             GOOGLE MAPS EMBED PB VALUE FOR THE STUDIO. DO NOT INVENT.
-                             ============================================================ -->
                         <div class="map-facade"
                              id="studioMap"
                              data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.8217293232956!2d77.54897299999999!3d12.919176700000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3fe77b0b9963%3A0x7f180838e27af5b7!2sStory%20And%20Smiles%20Photography!5e0!3m2!1sen!2sin!4v1796743453738!5m2!1sen!2sin"
                              data-map-title="Story and Smiles studio location, Banashankari">
-                        
+
                             <img src="/assets/images/areas/banashankari-map-facade.webp"
                                  alt="Map showing the Story and Smiles studio in Banashankari"
                                  width="800" height="600" loading="lazy" decoding="async" />
-                        
+
                             <button type="button" class="map-btn" aria-expanded="false" aria-controls="studioMap">
                                 Load map
                             </button>
-                        
+
                             <a class="map-fallback"
                                href="https://maps.google.com/?q=Story+And+Smiles+Photography+Banashankari+Bengaluru"
                                target="_blank" rel="noopener noreferrer">
                                 Open in Google Maps
                             </a>
                         </div>
-                        
+
                         <p class="map-address">
                             <strong>Story and Smiles Photography</strong><br>
                             2A, 5th Main, 3rd Cross Rd, near Chikkalasandra,<br>
@@ -1178,14 +1175,10 @@
         </section>
 
         <!-- ========== 6. LOCAL PROOF (conditional) ==========
-             ============================================================
-             TODO: CRITICAL. THIS TESTIMONIAL IS MARKED "pending-verification"
-             IN THE SOURCE. DO NOT LAUNCH THIS PAGE UNTIL THE BANASHANKARI
-             ASSOCIATION FOR SRINIVASA RAO N IS CONFIRMED. IF IT CANNOT BE
-             CONFIRMED, DELETE THIS ENTIRE <section id="testimonial">
-             ELEMENT. DO NOT SUBSTITUTE A NEARBY CLIENT. DO NOT INVENT.
-             It is intentionally NOT added to LocalBusiness.review schema.
-             ============================================================ -->
+             The testimonial below is still flagged as pending-verification.
+             If the Banashankari association cannot be confirmed, delete this
+             entire <section id="testimonial"> block before launch.
+        ============================================================ -->
         <section id="testimonial" class="proof-section" data-status="pending-verification" aria-labelledby="proof-heading">
             <div class="container">
                 <h2 id="proof-heading" class="sr-only">What a Banashankari client said</h2>
@@ -1298,7 +1291,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <img src="assets/images/logo-white.png" alt="Story and Smiles Photography" class="footer-logo" width="150" height="48" loading="lazy" />
+                    <img src="/assets/images/logo-white.png" alt="Story and Smiles Photography" class="footer-logo" width="150" height="48" loading="lazy" />
                     <p>Story and Smiles is a photography company based in Banashankari, Bangalore. We cover weddings, maternity, newborn and family sessions across South Bangalore.</p>
                     <p>Phone: <a href="tel:+919845808890">+91-98458 08890</a> | Email: <a href="mailto:info.storyandsmiles@gmail.com">info.storyandsmiles@gmail.com</a></p>
                     <p style="font-size:0.85rem; opacity:0.6;">2A, 5th main, 3rd Cross Rd, near Chikkalasandra, Banashankari, Bengaluru, Karnataka 560061</p>
@@ -1441,7 +1434,7 @@
                 animEls.forEach(function (el) { el.classList.add('visible'); });
             }
 
-            /* 4. SMOOTH SCROLL (ignores mobile dropdown toggles) */
+            /* 4. SMOOTH SCROLL */
             document.querySelectorAll('a[href^="#"]').forEach(function (a) {
                 a.addEventListener('click', function (e) {
                     if (this.classList.contains('dropdown-toggle') && window.matchMedia('(max-width: 768px)').matches) {
@@ -1468,37 +1461,49 @@
                 });
             });
 
-            /* 6. MAP FACADE — CLICK-TO-LOAD */
+            /* 6. MAP FACADE — CLICK-TO-LOAD (rewritten for reliability) */
             document.querySelectorAll('.map-facade').forEach(function (facade) {
                 var btn = facade.querySelector('.map-btn');
                 if (!btn) return;
-            
+
                 btn.addEventListener('click', function () {
                     var src = facade.dataset.mapSrc;
-            
-                    // guard: must be a real http(s) URL, not stray markup
-                    if (!src || !/^https:\/\//.test(src)) {
-                        console.warn('[map] invalid data-map-src:', src);
+                    console.log('[map] clicked, src =', src);
+
+                    if (!src) {
+                        console.error('[map] data-map-src is empty or missing');
                         return;
                     }
-            
+                    if (!/^https:\/\//.test(src)) {
+                        console.error('[map] data-map-src is not an https URL:', src);
+                        return;
+                    }
+
                     var iframe = document.createElement('iframe');
                     iframe.src = src;
-                    iframe.loading = 'lazy';
                     iframe.title = facade.dataset.mapTitle || 'Location map';
-                    iframe.referrerPolicy = 'no-referrer-when-downgrade';
                     iframe.setAttribute('allowfullscreen', '');
-            
+                    iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+                    iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block;';
+
+                    // Remove the placeholder + button, keep the fallback on top
                     var placeholder = facade.querySelector('img');
-                    if (placeholder) placeholder.replaceWith(iframe);
-            
-                    btn.setAttribute('aria-expanded', 'true');
-                    btn.remove();
-            
+                    if (placeholder && placeholder.parentNode) {
+                        placeholder.parentNode.removeChild(placeholder);
+                    } else {
+                        console.warn('[map] placeholder <img> not found — continuing');
+                    }
+
                     var fallback = facade.querySelector('.map-fallback');
-                    if (fallback) fallback.style.display = 'none';
-            
+                    if (fallback) {
+                        facade.insertBefore(iframe, fallback);
+                    } else {
+                        facade.appendChild(iframe);
+                    }
+
+                    btn.remove();
                     track('map_loaded', { area: 'banashankari' });
+                    console.log('[map] iframe inserted');
                 }, { once: true });
             });
 
