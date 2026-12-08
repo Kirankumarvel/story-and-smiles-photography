@@ -1123,20 +1123,24 @@
                              ============================================================ -->
                         <div class="map-facade"
                              id="studioMap"
-                             data-map-src="<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.8217293232956!2d77.54897299999999!3d12.919176700000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3fe77b0b9963%3A0x7f180838e27af5b7!2sStory%20And%20Smiles%20Photography!5e0!3m2!1sen!2sin!4v1796743453738!5m2!1sen!2sin"
+                             data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.8217293232956!2d77.54897299999999!3d12.919176700000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3fe77b0b9963%3A0x7f180838e27af5b7!2sStory%20And%20Smiles%20Photography!5e0!3m2!1sen!2sin!4v1796743453738!5m2!1sen!2sin"
                              data-map-title="Story and Smiles studio location, Banashankari">
-                            <img src="assets/images/areas/banashankari-map-facade.webp"
+                        
+                            <img src="/assets/images/areas/banashankari-map-facade.webp"
                                  alt="Map showing the Story and Smiles studio in Banashankari"
                                  width="800" height="600" loading="lazy" decoding="async" />
+                        
                             <button type="button" class="map-btn" aria-expanded="false" aria-controls="studioMap">
                                 Load map
                             </button>
+                        
                             <a class="map-fallback"
                                href="https://maps.google.com/?q=Story+And+Smiles+Photography+Banashankari+Bengaluru"
                                target="_blank" rel="noopener noreferrer">
                                 Open in Google Maps
                             </a>
                         </div>
+                        
                         <p class="map-address">
                             <strong>Story and Smiles Photography</strong><br>
                             2A, 5th Main, 3rd Cross Rd, near Chikkalasandra,<br>
@@ -1468,20 +1472,32 @@
             document.querySelectorAll('.map-facade').forEach(function (facade) {
                 var btn = facade.querySelector('.map-btn');
                 if (!btn) return;
+            
                 btn.addEventListener('click', function () {
                     var src = facade.dataset.mapSrc;
-                    if (!src) return;
+            
+                    // guard: must be a real http(s) URL, not stray markup
+                    if (!src || !/^https:\/\//.test(src)) {
+                        console.warn('[map] invalid data-map-src:', src);
+                        return;
+                    }
+            
                     var iframe = document.createElement('iframe');
                     iframe.src = src;
                     iframe.loading = 'lazy';
                     iframe.title = facade.dataset.mapTitle || 'Location map';
                     iframe.referrerPolicy = 'no-referrer-when-downgrade';
                     iframe.setAttribute('allowfullscreen', '');
+            
                     var placeholder = facade.querySelector('img');
                     if (placeholder) placeholder.replaceWith(iframe);
+            
+                    btn.setAttribute('aria-expanded', 'true');
                     btn.remove();
+            
                     var fallback = facade.querySelector('.map-fallback');
                     if (fallback) fallback.style.display = 'none';
+            
                     track('map_loaded', { area: 'banashankari' });
                 }, { once: true });
             });
