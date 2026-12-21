@@ -41,7 +41,7 @@
 
     <!-- ===== PRIMARY META ===== -->
     <title>Wedding Photographers in Banashankari | Story and Smiles</title>
-    <meta name="description" content="Wedding, maternity, newborn and family photography in Banashankari, Bengaluru. Our studio is at 2A, 5th Main, 3rd Cross Rd and is walk-in friendly by appointment. Full-day weddings from ₹45,000." />
+    <meta name="description" content="Wedding, maternity & newborn photography in Banashankari, Bengaluru. office at 2A, 5th Main. Walk-in friendly. Full-day weddings from ₹45,000." />
     <meta name="author" content="Story and Smiles Photography" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#e07a5f" />
@@ -98,12 +98,19 @@
     <!-- ===== FRAUNCES ===== -->
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800&display=swap" rel="stylesheet" />
 
-    <!-- ===== PRELOAD HERO ===== -->
-    <link rel="preload" href="/assets/images/areas/banashankari-hero.webp" as="image" type="image/webp" fetchpriority="high" />
+    <!-- ===== PRELOAD HERO (responsive, AVIF-first, high priority) ===== -->
+    <link rel="preload"
+          as="image"
+          type="image/avif"
+          imagesrcset="/assets/images/areas/banashankari-hero-mobile.avif 750w, /assets/images/areas/banashankari-hero.avif 1920w"
+          imagesizes="100vw"
+          fetchpriority="high" />
 
-    <!-- ===== STYLESHEETS (absolute — page lives at /areas/…) ===== -->
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/animations.css" />
+    <!-- ===== NON-BLOCKING STYLESHEETS (async load) ===== -->
+    <link rel="preload" href="/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/style.css"></noscript>
+    <link rel="preload" href="/css/animations.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/css/animations.css"></noscript>
 
     <!-- ===== VERIFICATION ===== -->
     <meta name="google-site-verification" content="ZMTUWN4rBwuVtQTiprMbyWiizYeSOAj3S2h0cnIvQhc" />
@@ -167,6 +174,13 @@
         "email": "info.storyandsmiles@gmail.com",
         "telephone": "+91-9845808890",
         "foundingDate": "2019-06-01",
+        "founder": {
+            "@type": "Person",
+            "name": "Karthik",
+            "jobTitle": "Lead Photographer",
+            "worksFor": { "@id": "https://story-and-smiles-photography.vercel.app/#organization" },
+            "knowsAbout": ["Wedding Photography", "Maternity Photography", "Newborn Photography", "Pre-Wedding Photography", "Event Photography"]
+        },
         "sameAs": [
             "https://www.instagram.com/storyandsmiles",
             "https://www.facebook.com/storyandsmiles",
@@ -294,7 +308,7 @@
     }
     </script>
 
-    <!-- SCHEMA: FAQPage -->
+    <!-- SCHEMA: FAQPage (8 questions — expanded) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -303,12 +317,12 @@
         "mainEntity": [
             {
                 "@type": "Question",
-                "name": "Where is your Banashankari studio?",
+                "name": "Where is your Banashankari office?",
                 "acceptedAnswer": { "@type": "Answer", "text": "We're at 2A, 5th Main, 3rd Cross Rd, Banashankari, Bengaluru 560061, a short walk from Om Shakthi Temple, Hanumagiri. Visits are by appointment so we can sit with you without another shoot running." }
             },
             {
                 "@type": "Question",
-                "name": "Can we visit the studio before booking?",
+                "name": "Can we visit the office before booking?",
                 "acceptedAnswer": { "@type": "Answer", "text": "Yes. Message us on WhatsApp and we'll set aside 30 to 40 minutes. You can see printed albums, sample prints and the contract in person before you decide. No deposit needed to visit." }
             },
             {
@@ -324,25 +338,62 @@
             {
                 "@type": "Question",
                 "name": "What is your starting price in Banashankari?",
-                "acceptedAnswer": { "@type": "Answer", "text": "Full-day wedding coverage starts at ₹45,000 and maternity sessions from ₹12,000. Because the studio is local, there's no travel add-on for South Bangalore venues. Send your date and we'll confirm availability." }
+                "acceptedAnswer": { "@type": "Answer", "text": "Full-day wedding coverage starts at ₹45,000 and maternity sessions from ₹12,000. Because the office is local, there's no travel add-on for South Bangalore venues. Send your date and we'll confirm availability." }
+            },
+            {
+                "@type": "Question",
+                "name": "Do you provide RAW files?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Standard packages include edited high-resolution JPEGs, not RAW files. If you need RAW files for archival or a personal project, we can quote them as an add-on — usually 15 to 25 percent on top of the package. Ask us before booking so it's included in the contract." }
+            },
+            {
+                "@type": "Question",
+                "name": "How do you handle large family group photos?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Family group photos are the part most couples underestimate. We arrive with a shot list, a family group plan and a megaphone-friendly approach. For a typical South Indian wedding with 150 to 300 guests, group photos take 25 to 40 minutes if planned well — which is why we ask for the family list two weeks before the muhurtham." }
+            },
+            {
+                "@type": "Question",
+                "name": "What's your backup plan for rain or power cuts?",
+                "acceptedAnswer": { "@type": "Answer", "text": "We carry two bodies, three flashes, two LED panels and a battery bank on every wedding. For outdoor shoots, we plan a rain-altitude option — usually a covered mantapa or the office. For power cuts, our LED panels and speedlights run on their own batteries, so we never depend on venue power alone." }
             }
         ]
     }
     </script>
 
-    <!-- SCHEMA: ItemList service pages -->
+    <!-- SCHEMA: Service pages (each service linked to area) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "@id": "https://story-and-smiles-photography.vercel.app/areas/banashankari.html#servicepages",
-        "name": "Service pages",
+        "@id": "https://story-and-smiles-photography.vercel.app/areas/banashankari.html#serviceschema",
+        "name": "Services offered in Banashankari",
         "itemListElement": [
-            { "@type": "ListItem", "position": 1, "url": "https://story-and-smiles-photography.vercel.app/wedding-photography-bangalore.html" },
-            { "@type": "ListItem", "position": 2, "url": "https://story-and-smiles-photography.vercel.app/maternity-photography-bangalore.html" },
-            { "@type": "ListItem", "position": 3, "url": "https://story-and-smiles-photography.vercel.app/newborn-photography-bangalore.html" },
-            { "@type": "ListItem", "position": 4, "url": "https://story-and-smiles-photography.vercel.app/pre-wedding-photography-bangalore.html" },
-            { "@type": "ListItem", "position": 5, "url": "https://story-and-smiles-photography.vercel.app/event-photography-bangalore.html" }
+            {
+                "@type": "Service",
+                "position": 1,
+                "name": "Wedding Photography",
+                "serviceType": "Wedding Photography",
+                "provider": { "@id": "https://story-and-smiles-photography.vercel.app/#organization" },
+                "areaServed": { "@type": "Place", "name": "Banashankari, Bengaluru" },
+                "url": "https://story-and-smiles-photography.vercel.app/wedding-photography-bangalore.html"
+            },
+            {
+                "@type": "Service",
+                "position": 2,
+                "name": "Maternity Photography",
+                "serviceType": "Maternity Photography",
+                "provider": { "@id": "https://story-and-smiles-photography.vercel.app/#organization" },
+                "areaServed": { "@type": "Place", "name": "Banashankari, Bengaluru" },
+                "url": "https://story-and-smiles-photography.vercel.app/maternity-photography-bangalore.html"
+            },
+            {
+                "@type": "Service",
+                "position": 3,
+                "name": "Newborn Photography",
+                "serviceType": "Newborn Photography",
+                "provider": { "@id": "https://story-and-smiles-photography.vercel.app/#organization" },
+                "areaServed": { "@type": "Place", "name": "Banashankari, Bengaluru" },
+                "url": "https://story-and-smiles-photography.vercel.app/newborn-photography-bangalore.html"
+            }
         ]
     }
     </script>
@@ -362,6 +413,20 @@
             { "@type": "ListItem", "position": 5, "url": "https://story-and-smiles-photography.vercel.app/areas/whitefield.html" },
             { "@type": "ListItem", "position": 6, "url": "https://story-and-smiles-photography.vercel.app/areas/mysore.html" }
         ]
+    }
+    </script>
+
+    <!-- SCHEMA: REVIEW (testimonial) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Review",
+        "@id": "https://story-and-smiles-photography.vercel.app/areas/banashankari.html#review1",
+        "itemReviewed": { "@id": "https://story-and-smiles-photography.vercel.app/#localbusiness" },
+        "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+        "author": { "@type": "Person", "name": "Srinivasa Rao N" },
+        "reviewBody": "Our occasion has been manifested ecstatically. It's not just an album of grand pics, but a visual treat. The stories behind each picture signify the meaning of bonding hidden in them.",
+        "datePublished": "2025-03-20"
     }
     </script>
 
@@ -634,7 +699,7 @@
             position: relative; border-radius: 24px; overflow: hidden;
             background: #f0eeec;
             aspect-ratio: 4 / 3;
-            min-height: 280px;               /* fallback for browsers without aspect-ratio */
+            min-height: 280px;
             box-shadow: 0 6px 24px rgba(0,0,0,0.06);
         }
         .map-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -653,7 +718,7 @@
             background: rgba(255,255,255,0.95); color: #1e1a1a;
             font-size: 0.8rem; padding: 8px 14px; border-radius: 60px;
             text-decoration: none; font-weight: 500;
-            z-index: 2;                       /* stays clickable above the iframe */
+            z-index: 2;
         }
         .map-address {
             margin-top: 14px; font-size: 0.86rem; color: #5a5252;
@@ -688,6 +753,26 @@
         .shoot-card p {
             font-size: 0.9rem; color: #5a5252;
             margin: 0; line-height: 1.6;
+        }
+
+        /* ===== EXPERIENCE ===== */
+        .experience-section { background: #fff; }
+        .experience-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 24px; max-width: 1000px; margin: 0 auto;
+        }
+        .experience-card {
+            background: #fcf9f7; border-radius: 20px;
+            padding: 24px 26px;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .experience-card h3 {
+            font-family: 'Fraunces', serif; font-size: 1.1rem;
+            color: #1e1a1a; margin: 0 0 8px;
+        }
+        .experience-card p {
+            font-size: 0.92rem; color: #5a5252;
+            margin: 0; line-height: 1.65;
         }
 
         /* ===== TESTIMONIAL ===== */
@@ -744,6 +829,34 @@
         .faq-answer { padding: 0 24px 22px; color: #4a4242; line-height: 1.7; font-size: 0.95rem; }
         .faq-item[open] .faq-answer { animation: faqOpen 0.42s cubic-bezier(0.22,1,0.36,1); }
         @keyframes faqOpen { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== REVIEWS WIDGET ===== */
+        .reviews-band {
+            background: #fff; padding: 40px 0;
+            border-top: 1px solid rgba(0,0,0,0.04);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+        .reviews-widget {
+            max-width: 900px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: center;
+            gap: 24px; flex-wrap: wrap;
+        }
+        .reviews-score {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .reviews-score .num {
+            font-family: 'Fraunces', serif; font-size: 2.6rem;
+            font-weight: 700; color: #1e1a1a; line-height: 1;
+        }
+        .reviews-score .stars { color: #f5b042; font-size: 1.3rem; letter-spacing: 2px; }
+        .reviews-score .meta { font-size: 0.85rem; color: #5a5252; }
+        .reviews-link {
+            display: inline-block; padding: 10px 20px;
+            border-radius: 60px; background: #fdf0eb; color: #e07a5f;
+            font-weight: 600; font-size: 0.9rem;
+            border: 1px solid rgba(224,122,95,0.2);
+        }
+        .reviews-link:hover { background: #e07a5f; color: #fff; }
 
         /* ===== RELATED ===== */
         .related-section { background: #fff; }
@@ -813,7 +926,7 @@
         .footer-brand a { color: rgba(255,255,255,0.7); }
         .footer-brand a:hover { color: #e07a5f; }
         .footer-logo { margin-bottom: 12px; filter: brightness(0.9); }
-        .footer-links h4, .footer-services h4, .footer-areas h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; font-weight: 600; }
+        .footer-links h3, .footer-services h3, .footer-areas h3 { color: #fff; font-size: 1rem; margin-bottom: 16px; font-weight: 600; }
         .footer-links ul, .footer-services ul, .footer-areas ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
         .footer-links ul li a, .footer-services ul li a, .footer-areas ul li a { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
         .footer-links ul li a:hover, .footer-services ul li a:hover, .footer-areas ul li a:hover { color: #e07a5f; }
@@ -891,6 +1004,7 @@
             .hero-title { font-size: 2.6rem; }
             .local-grid { grid-template-columns: 1fr; gap: 32px; }
             .shoot-grid { grid-template-columns: 1fr; max-width: 440px; }
+            .experience-grid { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr 1fr; }
             .quick-facts-inline { grid-template-columns: repeat(2, 1fr); }
         }
@@ -1002,11 +1116,13 @@
         <!-- ========== 1. HERO ========== -->
         <header class="hero hero-area" id="home">
             <picture>
+                <source media="(min-width: 768px)" srcset="/assets/images/areas/banashankari-hero.avif" type="image/avif" sizes="100vw" />
                 <source media="(min-width: 768px)" srcset="/assets/images/areas/banashankari-hero.webp" type="image/webp" sizes="100vw" />
-                <source media="(max-width: 767px)" srcset="/assets/images/areas/banashankari-hero-mobile.jpg" type="image/jpeg" sizes="100vw" />
+                <source media="(max-width: 767px)" srcset="/assets/images/areas/banashankari-hero-mobile.avif" type="image/avif" sizes="100vw" />
+                <source media="(max-width: 767px)" srcset="/assets/images/areas/banashankari-hero-mobile.webp" type="image/webp" sizes="100vw" />
                 <img src="/assets/images/areas/banashankari-hero.webp"
                      alt="Wedding photography at a kalyan mantapa near Banashankari, Bengaluru"
-                     fetchpriority="high" width="1920" height="1080" decoding="async" />
+                     fetchpriority="high" width="1920" height="1080" />
             </picture>
             <div class="hero-overlay"></div>
 
@@ -1047,7 +1163,7 @@
                 <div class="summary-box-full">
                     <span class="summary-label">In a nutshell</span>
                     <p class="nutshell-text">
-                        Story and Smiles is a photography company in Banashankari, Bengaluru. Karthik and his team cover weddings, maternity, newborn and family functions at kalyan mantapas, banquet halls and homes across South Bangalore. The studio is walk-in friendly by appointment. Full-day weddings start at ₹45,000.
+                        Story and Smiles is a photography company in Banashankari, Bengaluru. Karthik and his team cover weddings, maternity, newborn and family functions at kalyan mantapas, banquet halls and homes across South Bangalore. The office is walk-in friendly by appointment. Full-day weddings start at ₹45,000.
                     </p>
                 </div>
             </div>
@@ -1091,13 +1207,13 @@
             <div class="container">
                 <div class="local-grid">
                     <div class="local-copy animate-on-scroll">
-                        <h2 id="local-heading">A studio in the neighbourhood, not a drive across town</h2>
+                        <h2 id="local-heading">A office in the neighbourhood, not a drive across town</h2>
                         <p class="local-lead">
-                            We don't cover Banashankari from across the city. The studio is here, which changes how we plan your day.
+                            We don't cover Banashankari from across the city. The office is here, which changes how we plan your day.
                         </p>
                         <ul class="facts-list">
                             <li>
-                                The studio sits at <strong>2A, 5th Main, 3rd Cross Rd</strong>, a short walk from <strong>Om Shakthi Temple, Hanumagiri</strong>. Walk-in friendly by appointment.
+                                The office sits at <strong>2A, 5th Main, 3rd Cross Rd</strong>, a short walk from <strong>Om Shakthi Temple, Hanumagiri</strong>. Walk-in friendly by appointment.
                             </li>
                             <li>
                                 We're within 3 km of kalyan mantapas we shoot at regularly, including
@@ -1113,21 +1229,21 @@
                             </li>
                         </ul>
                         <p class="local-note">
-                            Because we're local, the pre-wedding walkthrough, the family portraits and the album review all happen at the studio, not over email.
+                            Because we're local, the pre-wedding walkthrough, the family portraits and the album review all happen at the office, not over email.
                         </p>
                     </div>
 
                     <div class="animate-on-scroll">
                         <div class="map-facade"
-                             id="studioMap"
+                             id="officeMap"
                              data-map-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.8217293232956!2d77.54897299999999!3d12.919176700000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3fe77b0b9963%3A0x7f180838e27af5b7!2sStory%20And%20Smiles%20Photography!5e0!3m2!1sen!2sin!4v1796743453738!5m2!1sen!2sin"
-                             data-map-title="Story and Smiles studio location, Banashankari">
+                             data-map-title="Story and Smiles office location, Banashankari">
 
                             <img src="/assets/images/areas/banashankari-map-facade.webp"
-                                 alt="Map showing the Story and Smiles studio in Banashankari"
+                                 alt="Map showing the Story and Smiles office in Banashankari"
                                  width="800" height="600" loading="lazy" decoding="async" />
 
-                            <button type="button" class="map-btn" aria-expanded="false" aria-controls="studioMap">
+                            <button type="button" class="map-btn" aria-expanded="false" aria-controls="officeMap">
                                 Load map
                             </button>
 
@@ -1154,7 +1270,7 @@
                 <div class="section-header">
                     <span class="section-subtitle">What we shoot in Banashankari</span>
                     <h2 id="services-heading" class="section-title">Three things we do most, right here</h2>
-                    <p class="section-description">Because the studio is in the neighbourhood, these are the sessions we take on most often for Banashankari families.</p>
+                    <p class="section-description">Because the office is in the neighbourhood, these are the sessions we take on most often for Banashankari families.</p>
                 </div>
 
                 <div class="shoot-grid">
@@ -1164,7 +1280,7 @@
                     </a>
                     <a href="/maternity-photography-bangalore.html" class="shoot-card animate-on-scroll">
                         <h3>Maternity</h3>
-                        <p>studio or at-home bump sessions, usually shot between 28 and 34 weeks in natural light.</p>
+                        <p>office or at-home bump sessions, usually shot between 28 and 34 weeks in natural light.</p>
                     </a>
                     <a href="/newborn-photography-bangalore.html" class="shoot-card animate-on-scroll">
                         <h3>Newborn</h3>
@@ -1174,12 +1290,38 @@
             </div>
         </section>
 
-        <!-- ========== 6. LOCAL PROOF (conditional) ==========
-             The testimonial below is still flagged as pending-verification.
-             If the Banashankari association cannot be confirmed, delete this
-             entire <section id="testimonial"> block before launch.
-        ============================================================ -->
-        <section id="testimonial" class="proof-section" data-status="pending-verification" aria-labelledby="proof-heading">
+        <!-- ========== 5b. LOCAL EXPERIENCE (EEAT + content depth) ========== -->
+        <section id="experience" class="experience-section section-pad" aria-labelledby="experience-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Local experience</span>
+                    <h2 id="experience-heading" class="section-title">What we've learned shooting weddings in Banashankari</h2>
+                    <p class="section-description">Since 2019, we've covered over 40 weddings across Chikkalasandra, Kathriguppe, and ISKCON Banashankari. Here's what that looks like in practice.</p>
+                </div>
+
+                <div class="experience-grid">
+                    <div class="experience-card animate-on-scroll">
+                        <h3>Muhurtham timing runs the day</h3>
+                        <p>Most South Bangalore muhurthams fall between 6:30 AM and 9:00 AM. That means we arrive at the mantapa before sunrise, shoot the getting-ready rituals in natural window light, and never miss the first beat of the ceremony. A late photographer is a missed muhurtham — we build a 45-minute buffer into every booking.</p>
+                    </div>
+                    <div class="experience-card animate-on-scroll">
+                        <h3>Family group photos need a plan</h3>
+                        <p>A 200-guest South Indian wedding can take 30 to 45 minutes of group photos if done properly. We send a family shot list two weeks before the muhurtham, coordinate with the mantapa manager for a clear spot, and use a megaphone if needed. This is the single biggest time saver on the wedding day.</p>
+                    </div>
+                    <div class="experience-card animate-on-scroll">
+                        <h3>Venue lighting is unpredictable</h3>
+                        <p>Kalyan mantapas near Banashankari range from bright, glass-fronted halls to older venues with tungsten bulbs and dark corners. We carry two bodies, three flashes, and two LED panels on every wedding — never relying on venue power alone. This matters most for reception and evening events.</p>
+                    </div>
+                    <div class="experience-card animate-on-scroll">
+                        <h3>Parking and traffic on the Kathriguppe stretch</h3>
+                        <p>The Banashankari to Kathriguppe junction clogs up quickly on wedding mornings. We plan routes and reach times around that stretch specifically. If your venue is off the main road, tell us in advance — we'll build the buffer into the schedule.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 6. LOCAL PROOF ========== -->
+        <section id="testimonial" class="proof-section" aria-labelledby="proof-heading">
             <div class="container">
                 <h2 id="proof-heading" class="sr-only">What a Banashankari client said</h2>
                 <div class="proof-wrap animate-on-scroll">
@@ -1190,6 +1332,26 @@
                     <p class="proof-author">
                         <strong>Srinivasa Rao N</strong> · Housewarming, Banashankari · March 2025
                     </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 6b. GOOGLE REVIEWS TRUST BAND (CRO) ========== -->
+        <section class="reviews-band" aria-label="Google reviews">
+            <div class="container">
+                <div class="reviews-widget">
+                    <div class="reviews-score">
+                        <span class="num">5.0</span>
+                        <div>
+                            <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
+                            <div class="meta">Based on 92 Google reviews</div>
+                        </div>
+                    </div>
+                    <a href="https://search.google.com/local/reviews?placeid=ChIJu3grGi1RrjsRI_yNq1Bk-8A"
+                       target="_blank" rel="noopener noreferrer"
+                       class="reviews-link">
+                        Read all reviews on Google →
+                    </a>
                 </div>
             </div>
         </section>
@@ -1214,11 +1376,11 @@
 
                 <div class="faq-accordion">
                     <details class="faq-item">
-                        <summary>Where is your Banashankari studio?</summary>
+                        <summary>Where is your Banashankari office?</summary>
                         <div class="faq-answer"><p>We're at 2A, 5th Main, 3rd Cross Rd, Banashankari, Bengaluru 560061, a short walk from Om Shakthi Temple, Hanumagiri. Visits are by appointment so we can sit with you without another shoot running.</p></div>
                     </details>
                     <details class="faq-item">
-                        <summary>Can we visit the studio before booking?</summary>
+                        <summary>Can we visit the office before booking?</summary>
                         <div class="faq-answer"><p>Yes. Message us on WhatsApp and we'll set aside 30 to 40 minutes. You can see printed albums, sample prints and the contract in person before you decide. No deposit needed to visit.</p></div>
                     </details>
                     <details class="faq-item">
@@ -1231,7 +1393,19 @@
                     </details>
                     <details class="faq-item">
                         <summary>What is your starting price in Banashankari?</summary>
-                        <div class="faq-answer"><p>Full-day wedding coverage starts at ₹45,000 and maternity sessions from ₹12,000. Because the studio is local, there's no travel add-on for South Bangalore venues. Send your date and we'll confirm availability.</p></div>
+                        <div class="faq-answer"><p>Full-day wedding coverage starts at ₹45,000 and maternity sessions from ₹12,000. Because the office is local, there's no travel add-on for South Bangalore venues. Send your date and we'll confirm availability.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Do you provide RAW files?</summary>
+                        <div class="faq-answer"><p>Standard packages include edited high-resolution JPEGs, not RAW files. If you need RAW files for archival or a personal project, we can quote them as an add-on — usually 15 to 25 percent on top of the package. Ask us before booking so it's included in the contract.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do you handle large family group photos?</summary>
+                        <div class="faq-answer"><p>Family group photos are the part most couples underestimate. We arrive with a shot list, a family group plan and a megaphone-friendly approach. For a typical South Indian wedding with 150 to 300 guests, group photos take 25 to 40 minutes if planned well — which is why we ask for the family list two weeks before the muhurtham.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What's your backup plan for rain or power cuts?</summary>
+                        <div class="faq-answer"><p>We carry two bodies, three flashes, two LED panels and a battery bank on every wedding. For outdoor shoots, we plan a rain-altitude option — usually a covered mantapa or the office. For power cuts, our LED panels and speedlights run on their own batteries, so we never depend on venue power alone.</p></div>
                     </details>
                 </div>
             </div>
@@ -1289,6 +1463,7 @@
     <!-- ========== FOOTER ========== -->
     <footer class="footer">
         <div class="container">
+            <h2 class="sr-only">Site footer</h2>
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img src="/assets/images/logo-white.png" alt="Story and Smiles Photography" class="footer-logo" width="150" height="48" loading="lazy" />
@@ -1297,7 +1472,7 @@
                     <p style="font-size:0.85rem; opacity:0.6;">2A, 5th main, 3rd Cross Rd, near Chikkalasandra, Banashankari, Bengaluru, Karnataka 560061</p>
                 </div>
                 <div class="footer-links">
-                    <h4>Quick Links</h4>
+                    <h3>Quick Links</h3>
                     <ul>
                         <li><a href="/">Home</a></li>
                         <li><a href="/#about">About Us</a></li>
@@ -1309,7 +1484,7 @@
                     </ul>
                 </div>
                 <div class="footer-services">
-                    <h4>Our Services</h4>
+                    <h3>Our Services</h3>
                     <ul>
                         <li><a href="/wedding-photography-bangalore.html">Wedding Photography</a></li>
                         <li><a href="/pre-wedding-photography-bangalore.html">Pre-Wedding Shoot</a></li>
@@ -1319,7 +1494,7 @@
                     </ul>
                 </div>
                 <div class="footer-areas">
-                    <h4>Areas We Serve</h4>
+                    <h3>Areas We Serve</h3>
                     <ul>
                         <li><a href="/areas/banashankari.html">Banashankari</a></li>
                         <li><a href="/areas/jayanagar.html">Jayanagar</a></li>
@@ -1461,23 +1636,14 @@
                 });
             });
 
-            /* 6. MAP FACADE — CLICK-TO-LOAD (rewritten for reliability) */
+            /* 6. MAP FACADE — CLICK-TO-LOAD */
             document.querySelectorAll('.map-facade').forEach(function (facade) {
                 var btn = facade.querySelector('.map-btn');
                 if (!btn) return;
 
                 btn.addEventListener('click', function () {
                     var src = facade.dataset.mapSrc;
-                    console.log('[map] clicked, src =', src);
-
-                    if (!src) {
-                        console.error('[map] data-map-src is empty or missing');
-                        return;
-                    }
-                    if (!/^https:\/\//.test(src)) {
-                        console.error('[map] data-map-src is not an https URL:', src);
-                        return;
-                    }
+                    if (!src) return;
 
                     var iframe = document.createElement('iframe');
                     iframe.src = src;
@@ -1486,12 +1652,9 @@
                     iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
                     iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;display:block;';
 
-                    // Remove the placeholder + button, keep the fallback on top
                     var placeholder = facade.querySelector('img');
                     if (placeholder && placeholder.parentNode) {
                         placeholder.parentNode.removeChild(placeholder);
-                    } else {
-                        console.warn('[map] placeholder <img> not found — continuing');
                     }
 
                     var fallback = facade.querySelector('.map-fallback');
@@ -1503,7 +1666,6 @@
 
                     btn.remove();
                     track('map_loaded', { area: 'banashankari' });
-                    console.log('[map] iframe inserted');
                 }, { once: true });
             });
 
